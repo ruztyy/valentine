@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-snap-type:y mandatory; scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(180deg,#ffe4ec,#ffd3e6,#ffc2dd);
+  color:#6b4c66;
+  overflow-x:hidden;
+}
+
+/* Fade animation */
+section{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:28px;
+  text-align:center;
+  scroll-snap-align:start;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 0.8s ease;
+}
+
+section.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card{
+  background:rgba(255,255,255,0.95);
+  border-radius:32px;
+  padding:34px 26px;
+  max-width:540px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(255,105,180,0.25);
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  margin-bottom:18px;
+  color:#ff4f8b;
+}
+
+p{
+  font-size:15px;
+  line-height:1.95;
+}
+
+.game-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+canvas{
+  background:#fff0f6;
+  border-radius:24px;
+  box-shadow:0 15px 40px rgba(255,105,180,0.25);
+}
+
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border-radius:50px;
+  border:none;
+  background:#ff6fa5;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 8px 25px rgba(255,105,180,0.4);
+}
+
+.popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(255,192,203,0.3);
+  backdrop-filter:blur(6px);
+  z-index:999;
+}
+
+.popup-box{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter:blur(20px);
+  padding:30px 24px;
+  border-radius:28px;
+  max-width:340px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(255,105,180,0.3);
+}
+
+.video-thumb{
+  margin-top:20px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(255,105,180,0.25);
+}
+
+.video-thumb img{
+  width:100%;
+  display:block;
+}
+
+/* Easter egg */
+.easter{
+  margin-top:18px;
+  font-size:22px;
+  cursor:pointer;
+  opacity:0.6;
+  transition:0.3s;
+}
+
+.easter:hover{opacity:1;}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:0;
+  animation:fall 2s linear forwards;
+  z-index:1000;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<section><div class="card">
+<h1>hai kamu 💗</h1>
+<p>
+aku tau ini cuma halaman kecil.
+tapi aku bikin ini pelan-pelan sambil mikir tentang kamu.
+tentang cara kamu ketawa.
+tentang cara kamu peduli tanpa banyak drama.
+tentang hal-hal kecil yang mungkin kamu anggap biasa,
+tapi buat aku berarti banget.
+</p>
+</div></section>
+
+<section><div class="card">
+<h1>aku mau jujur sedikit</h1>
+<p>
+aku sadar aku kadang nyebelin.
+kadang egois.
+kadang bikin kamu cape.
+kadang belum sesuai ekspektasi kamu.
+dan mungkin belum bisa jadi yang kamu harapkan sepenuhnya.
+kalau itu pernah bikin kamu sedih atau kecewa,
+aku minta maaf ya sayang.
+aku ga pernah ada niat buat nyakitin kamu.
+</p>
+</div></section>
+
+<section><div class="card">
+<h1>aku masih belajar</h1>
+<p>
+aku masih belajar jadi lebih dewasa.
+belajar jadi lebih sabar.
+belajar ngerti kamu tanpa harus kamu jelasin berkali-kali.
+aku mungkin belum sempurna,
+tapi aku serius sama kamu.
+dan aku ga pernah setengah-setengah soal perasaan ini.
+</p>
+</div></section>
+
+<section><div class="card">
+<h1>mini game kecil 🎮</h1>
+<p>
+kayak hubungan kita.
+kadang ada rintangan.
+kadang jatuh.
+tapi kalau mau nyoba lagi,
+kita selalu punya kesempatan buat lanjut.
+</p>
+<div class="game-wrapper">
+<canvas id="game" width="340" height="420"></canvas>
+</div>
+<button onclick="startGame()">mulai</button>
+</div></section>
+
+<section><div class="card">
+<h1>happy valentine 💕</h1>
+<p>
+hari ini mungkin banyak orang kasih bunga yang cantik,
+coklat yang mahal,
+atau hadiah yang fancy.
+dan aku tau aku belum bisa ngasih itu semua ke kamu.
+kalau ada keadaan atau masalah yang bikin aku belum bisa beliin kamu bunga atau coklat yang fancy,
+aku minta maaf ya.
+</p>
+<p>
+aku cuma bisa kasih hadiah kecil ini,
+dan snack sederhana yang mungkin ga seberapa.
+tapi aku harap kamu tau,
+niatnya tulus,
+perasaannya sungguhan,
+dan usahanya nyata.
+</p>
+<p>
+semoga kamu suka sama hadiah kecil ini.
+semoga kamu suka sama snack ini ya sayang.
+karena buat aku,
+valentine bukan soal mahal atau mewah.
+tapi soal siapa yang kita pilih.
+dan aku pilih kamu.
+</p>
+</div></section>
+
+<section><div class="card">
+<h1>terakhir ya 💗</h1>
+<p>
+sebelum semuanya selesai,
+aku mau kamu dengerin lagu ini ya.
+ini lagu yang menggambarkan perasaan aku ke kamu.
+mungkin aku ga selalu pinter ngomong langsung,
+tapi lewat lagu ini,
+kamu bisa tau seberapa dalam perasaanku.
+</p>
+
+<a href="https://youtu.be/3dY1ERzYpoA" target="_blank">
+  <div class="video-thumb">
+    <img src="https://img.youtube.com/vi/3dY1ERzYpoA/hqdefault.jpg">
+  </div>
+</a>
+
+<div class="easter" onclick="showEaster()">💗</div>
+
+</div></section>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <div id="popupText"></div>
+    <button onclick="closePopup()">tutup</button>
+  </div>
+</div>
+
+<script>
+// Fade observer
+const sections=document.querySelectorAll("section");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+},{threshold:0.2});
+sections.forEach(sec=>observer.observe(sec));
+
+function showEaster(){
+  document.getElementById("popupText").innerHTML="makasih udah sejauh ini sama aku 💗";
+  document.getElementById("popup").style.display="flex";
+}
+
+// Game logic (UNCHANGED difficulty)
+let canvas=document.getElementById("game");
+let ctx=canvas.getContext("2d");
+let heartY, velocity, gravity, pipes, score, gameRunning;
+let audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+
+function beep(freq,duration){
+  let osc=audioCtx.createOscillator();
+  let gain=audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.frequency.value=freq;
+  gain.gain.value=0.05;
+  osc.start();
+  setTimeout(()=>osc.stop(),duration);
+}
+
+function confetti(){
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background="hsl("+(330+Math.random()*30)+",70%,75%)";
+    c.style.animationDuration=(1.5+Math.random())+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+function reset(){
+  heartY=210; velocity=0; gravity=0.35; pipes=[]; score=0; gameRunning=false;
+  ctx.clearRect(0,0,340,420);
+}
+
+function drawHeart(){
+  ctx.fillStyle="#ff4f8b";
+  ctx.beginPath();
+  ctx.moveTo(60,heartY);
+  ctx.bezierCurveTo(60,heartY-10,45,heartY-10,45,heartY);
+  ctx.bezierCurveTo(45,heartY+15,60,heartY+20,60,heartY+30);
+  ctx.bezierCurveTo(60,heartY+20,75,heartY+15,75,heartY);
+  ctx.bezierCurveTo(75,heartY-10,60,heartY-10,60,heartY);
+  ctx.fill();
+}
+
+function drawPipes(){
+  ctx.fillStyle="#ff9ecf";
+  pipes.forEach(pipe=>{
+    ctx.fillRect(pipe.x,0,40,pipe.top);
+    ctx.fillRect(pipe.x,pipe.bottom,40,420-pipe.bottom);
+  });
+}
+
+function update(){
+  if(!gameRunning) return;
+  ctx.clearRect(0,0,340,420);
+  velocity+=gravity;
+  heartY+=velocity;
+  pipes.forEach(pipe=>pipe.x-=1.7);
+  if(pipes.length===0||pipes[pipes.length-1].x<220){
+    let gap=150;
+    let top=Math.random()*180+40;
+    pipes.push({x:340,top:top,bottom:top+gap});
+  }
+  pipes.forEach(pipe=>{
+    if(60>pipe.x&&60<pipe.x+40){
+      if(heartY<pipe.top||heartY>pipe.bottom){ endGame(false); }
+    }
+  });
+  if(heartY>420||heartY<0){ endGame(false); }
+  score++;
+  if(score>1800){ endGame(true); }
+  drawHeart();
+  drawPipes();
+  requestAnimationFrame(update);
+}
+
+function startGame(){ reset(); gameRunning=true; update(); }
+
+function endGame(win){
+  gameRunning=false;
+  let text=document.getElementById("popupText");
+  if(win){
+    beep(700,150);
+    confetti();
+    text.innerHTML="i'm proud of you 💗<br><br>sama kayak aku bangga punya kamu.";
+  }else{
+    beep(200,200);
+    text.innerHTML="gapapa sayang.<br><br>yang penting kamu udah nyoba.<br>kegagalan ga pernah jadi akhir cerita.";
+  }
+  document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){ document.getElementById("popup").style.display="none"; }
+
+canvas.addEventListener("click",function(){
+  if(gameRunning){ velocity=-6; beep(500,80); }
+});
+
+reset();
+</script>
+
+</body>
+</html>
